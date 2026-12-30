@@ -6,7 +6,7 @@ Find the Hacker News discussion behind the article you are reading, then open it
 
 [Homepage](https://maximtop.dev/extensions/split-for-hacker-news/) · [Source](https://github.com/maximtop/hn-split) · [Privacy](PRIVACY.md) · [Support](https://github.com/maximtop/hn-split/issues)
 
-![Split for Hacker News finds exact discussions for the article you are reading](assets/store/screenshot-1-discussion-1280x800.png)
+![An article beside its Hacker News discussion in the Split for Hacker News side panel](assets/store/screenshot-1-side-by-side-1280x800.png)
 
 ## Highlights
 

@@ -73,35 +73,34 @@ export const APP_STORE_DESCRIPTION_LIMIT = 4000;
 export const APP_STORE_WHATS_NEW_LIMIT = 4000;
 
 /**
- * Layout budget for one screenshot caption heading. The 1280x800 caption
- * stage wraps headings at 46px; longer strings overflow the panel, so the
- * budget is a rendering constraint rather than a store rule.
+ * Layout budget for one screenshot caption heading. It keeps a heading short
+ * enough for a 1280x800 caption panel; it is not a store rule.
  */
 export const CAPTION_HEADING_LIMIT = 80;
 
 /**
- * Layout budget for one screenshot caption subline, mirroring the caption
- * stage constraint above.
+ * Layout budget for one screenshot caption subline, mirroring the heading
+ * budget above.
  */
 export const CAPTION_SUB_LIMIT = 200;
 
 /**
- * Number of captioned store screenshots the asset generator renders.
+ * Number of screenshot caption pairs every listing file carries.
  */
 export const SCREENSHOT_CAPTION_COUNT = 3;
 
 /**
- * One screenshot caption pair rendered into store imagery by
- * `pnpm assets:generate`: the large heading and the supporting subline.
+ * One screenshot caption pair of a listing: the large heading and the
+ * supporting subline.
  */
 export interface ListingCaption {
     /**
-     * Large heading rendered beside the UI capture.
+     * Large heading of the caption.
      */
     heading: string;
 
     /**
-     * Supporting sentence rendered under the heading.
+     * Supporting sentence under the heading.
      */
     sub: string;
 }
@@ -161,8 +160,8 @@ export interface ListingContent {
     releaseNotes: Record<string, string>;
 
     /**
-     * Screenshot caption pairs consumed by the asset generator, one per
-     * store screenshot.
+     * Screenshot caption pairs; the store images carry their own English
+     * captions.
      */
     captions: ListingCaption[];
 

@@ -85,7 +85,7 @@ Tooling:
 
 - `pnpm store:validate` (part of `pnpm check`) enforces listing-file/registry parity, structure parity with English (bullet count, release-note versions, caption count), the untranslated brand and proper nouns, every per-store length budget, and reviewed status for every shipped locale; `tests/store-listings.test.ts` covers the same library.
 - `pnpm store:render <store> <locale>` prints the dashboard-relevant copy for one shipped locale, resolving the store's own locale code or reporting the explicit fallback. Chrome output intentionally omits release notes and screenshot captions because its Store Listing page has no such text fields.
-- `pnpm assets:generate --locale <code>` renders a shipped locale's captioned screenshots to `build/store-assets/<code>/` (only English imagery is committed). Platforms that ignore Chromium's `--lang` switch (macOS) keep the UI capture English under localized captions — the script warns when that happens; run the generation on Linux for fully localized captures. RTL locales render right-to-left caption stages.
+- Store images are English only and are not rendered from listing files; see [`docs/store-listing.md`](store-listing.md#source-assets).
 
 ### Store locale mappings and fallbacks
 
