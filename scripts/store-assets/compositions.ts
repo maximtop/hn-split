@@ -1,17 +1,20 @@
 /**
  * @file HTML compositions of the store images: five 1280x800 screenshots and the two promo tiles.
  *
- * Only the popup and the options page are captures of the extension. The browser toolbar, article, side panel header,
- * context menu, badge and tooltip are drawn here, with extension strings from the captured build's catalog, and the
- * Hacker News pages are look-alikes from `hn-pages.ts`.
+ * The popup and the options page are captures of the extension, and the first screenshot shows a live article and its
+ * live discussion. The browser toolbar, side panel header, context menu, badge, tooltip and the invented article are
+ * drawn here, with extension strings from the captured build's catalog. The Hacker News front page is a look-alike from
+ * `hn-pages.ts`.
  */
 
 import {
     ARTICLE,
     CAPTIONS,
     HN_ORIGIN,
+    MARQUEE_COMMENT,
+    MARQUEE_REPLY,
+    REAL_ARTICLE,
     STORY,
-    THREAD,
     TOOLBAR_BADGE_NOTE,
 } from './content.ts';
 
@@ -38,9 +41,14 @@ export interface UiCaptures {
     options: string;
 
     /**
-     * Look-alike discussion page at the size of the side panel frame.
+     * Live article.
      */
-    sidePanel: string;
+    article: string;
+
+    /**
+     * Live discussion of the article at the size of the side panel frame.
+     */
+    discussion: string;
 
     /**
      * Look-alike Hacker News front page.
@@ -132,7 +140,8 @@ const SIDE_BY_SIDE_CSS = `
 .panel{width:566px;flex:none;border-left:8px solid #dfe2e8;display:flex;flex-direction:column}
 .ph{height:50px;flex:none;display:flex;align-items:center;gap:12px;padding:0 18px;font-size:19px;font-weight:600}
 .ph span{margin-left:auto;color:#5f6368;display:flex}
-.pv{overflow:hidden;flex:1}.pv img{width:558px;display:block}.article{padding:36px 40px 0}`;
+.pv{overflow:hidden;flex:1}.pv img{width:558px;display:block}
+.live{flex:1;min-width:0}.live img{width:100%;display:block}`;
 
 const FIND_DISCUSSION_CSS = `
 .article{flex:none;width:720px}.view{background:#fff}
@@ -183,12 +192,11 @@ body{display:flex;background:var(--orange)}
 .l{width:696px;padding:0 0 0 210px;display:flex;flex-direction:column;justify-content:center}
 .l h1{font-size:74px;line-height:1.02;letter-spacing:-.035em;font-weight:800;margin:24px 0 18px;text-wrap:balance}
 .l p{font-size:27px;line-height:1.3;margin:0;font-weight:500}
-.r{flex:1;background:var(--cream);border-left:12px solid var(--ink);padding:86px 200px 0 40px}
-body .r h2{white-space:nowrap;font-size:21px;line-height:1.2;margin:0 0 6px;letter-spacing:-.01em}
-.r .m{font-size:17px;color:#5c5648;margin:0 0 20px;padding-bottom:18px;border-bottom:2px solid #d9d0be}
-.c{margin:0 0 18px}.c b{font-size:16px;color:#5c5648;font-weight:600}
-.c p{margin:3px 0 0;font-size:21px;line-height:1.32}
-.n{margin-left:8px;padding-left:22px;border-left:4px solid var(--orange)}`;
+.r{flex:1;background:var(--cream);border-left:12px solid var(--ink);padding:0 200px 0 40px;display:flex;
+flex-direction:column;justify-content:center;gap:36px}
+.c b{display:block;font-size:30px;line-height:1.2;font-weight:500}
+.c p{margin:8px 0 0;font-size:52px;line-height:1.15;letter-spacing:-.015em;font-weight:700;text-wrap:balance}
+.n{margin-left:8px;padding-left:28px;border-left:8px solid var(--orange)}`;
 
 /**
  * Draws one toolbar icon from an SVG path.
@@ -292,9 +300,11 @@ export function buildCompositions(sources: CompositionSources): Composition[] {
     ].join('');
 
     const sideBySide = slide(CAPTIONS.sideBySide, [
-        `${articleToolbar}<div class="view">${article}<div class="panel"><div class="ph">`,
+        `${toolbar(REAL_ARTICLE.address)}<div class="view">`,
+        `<div class="live"><img src="${captures.article}" alt=""></div>`,
+        '<div class="panel"><div class="ph">',
         `<img src="${logo}" width="28" alt="">${extensionName}<span>${strokeIcon('M6 6l12 12M18 6 6 18')}</span>`,
-        `</div><div class="pv"><img src="${captures.sidePanel}" alt=""></div></div></div>`,
+        `</div><div class="pv"><img src="${captures.discussion}" alt=""></div></div></div>`,
     ].join(''), { css: SIDE_BY_SIDE_CSS });
 
     const findDiscussion = slide(CAPTIONS.findDiscussion, [
@@ -331,7 +341,7 @@ export function buildCompositions(sources: CompositionSources): Composition[] {
     ].join('');
 
     /**
-     * Renders one comment of the marquee thread.
+     * Renders one comment of the marquee.
      *
      * @param threadComment Comment to render.
      * @param className Styles of the comment block.
@@ -346,8 +356,7 @@ export function buildCompositions(sources: CompositionSources): Composition[] {
         `<style>${MARQUEE_CSS}</style><body><div class="l"><img src="${logo}" width="84" alt="">`,
         `<h1>${extensionName}</h1>`,
         '<p>The discussion for the<br>page you’re reading.</p></div>',
-        `<div class="r"><h2>${ARTICLE.title}</h2><p class="m">${STORY.points} points · ${STORY.comments} comments</p>`,
-        `${comment(THREAD[0], 'c')}${comment(THREAD[1], 'c n')}${comment(THREAD[3], 'c')}</div></body></html>`,
+        `<div class="r">${comment(MARQUEE_COMMENT, 'c')}${comment(MARQUEE_REPLY, 'c n')}</div></body></html>`,
     ].join('');
 
     return [

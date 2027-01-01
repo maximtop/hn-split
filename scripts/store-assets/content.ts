@@ -1,5 +1,6 @@
 /**
- * @file Copy and invented data shown in the store images. No real people, sites or threads.
+ * @file Copy and data shown in the store images. The first screenshot shows a real article and its real discussion;
+ * the people, sites and threads in every other image are invented.
  *
  * The screenshot captions live here, not in `assets/store-listings/`: the images are English only and are uploaded as
  * the Global set.
@@ -41,23 +42,13 @@ export interface FrontPageStory {
 }
 
 /**
- * One comment of the discussion.
+ * One comment of the marquee.
  */
 export interface ThreadComment {
-    /**
-     * Nesting level, zero for a top-level comment.
-     */
-    depth: number;
-
     /**
      * Name of the commenter.
      */
     user: string;
-
-    /**
-     * Relative comment time.
-     */
-    age: string;
 
     /**
      * Comment body.
@@ -88,6 +79,14 @@ export const ARTICLE = {
         + 'in front of it.',
 };
 
+// A public domain article that has one large Hacker News discussion. The side panel finds the discussion by itself; the
+// item only tells the generator which one to expect.
+export const REAL_ARTICLE = {
+    url: 'https://www.sqlite.org/appfileformat.html',
+    address: 'sqlite.org/appfileformat.html',
+    discussionUrl: `${HN_ORIGIN}/item?id=18754634`,
+};
+
 export const STORY = {
     id: '424242',
     comments: 128,
@@ -105,50 +104,10 @@ export const ALTERNATIVE_STORY = {
     createdAt: 1_780_000_000,
 };
 
-export const THREAD = [
-    {
-        depth: 0,
-        user: 'kestrel_9q',
-        age: '3 hours ago',
-        text: 'A cache hides slow queries until the day it goes down. Ours masked a missing index for two years.',
-    },
-    {
-        depth: 1,
-        user: 'marrowink',
-        age: '2 hours ago',
-        text: 'Same here. We found ours when the cache node died on a Sunday.',
-    },
-    {
-        depth: 2,
-        user: 'nettle_ops',
-        age: '2 hours ago',
-        text: 'And nobody had ever load-tested the cold path?',
-    },
-    {
-        depth: 0,
-        user: 'plainquery',
-        age: '3 hours ago',
-        text: 'Worth noting: their whole dataset fits in RAM. If yours doesn’t, keep the cache.',
-    },
-    {
-        depth: 1,
-        user: STORY.user,
-        age: '2 hours ago',
-        text: 'Author here. Yes, 40 GB of data on a 64 GB machine. That belonged in the first paragraph.',
-    },
-    {
-        depth: 0,
-        user: 'copperjay',
-        age: '1 hour ago',
-        text: 'The best part is the graph of support tickets about stale prices going to zero.',
-    },
-    {
-        depth: 1,
-        user: 'sundial42x',
-        age: '1 hour ago',
-        text: 'Correctness is a feature users notice.',
-    },
-] as const satisfies readonly ThreadComment[];
+// Short enough to stay readable when the store shows the marquee at half size.
+export const MARQUEE_COMMENT: ThreadComment = { user: 'kestrel_9q', text: 'A cache hides slow queries.' };
+
+export const MARQUEE_REPLY: ThreadComment = { user: 'marrowink', text: 'Ours hid one for two years.' };
 
 export const FRONT_PAGE = [
     {

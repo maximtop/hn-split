@@ -6,7 +6,7 @@ Find the Hacker News discussion behind the article you are reading, then open it
 
 [Homepage](https://maximtop.dev/extensions/split-for-hacker-news/) · [Source](https://github.com/maximtop/hn-split) · [Privacy](PRIVACY.md) · [Support](https://github.com/maximtop/hn-split/issues)
 
-![An article open beside its Hacker News thread in the side panel, under the caption 'Read an article beside its HN discussion'.](assets/store/screenshot-1-side-by-side-1280x800.png)
+![The SQLite article 'SQLite As An Application File Format' open beside its Hacker News discussion in the side panel, under the caption 'Read an article beside its HN discussion'.](assets/store/screenshot-1-side-by-side-1280x800.png)
 
 ## Highlights
 

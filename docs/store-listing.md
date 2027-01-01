@@ -300,18 +300,26 @@ answers above carry the explanation.
 - [`assets/identity/logo-mark.svg`](../assets/identity/logo-mark.svg) — the
   mark: a rounded tile split into a light article pane and an orange discussion
   pane. An original mark with no third-party brand elements.
-- [`scripts/store-assets/`](../scripts/store-assets/) — invented article and
-  thread content, UI captures, and the HTML compositions of the screenshots and
-  promo tiles.
+- [`scripts/store-assets/`](../scripts/store-assets/) — the image copy
+  and invented content, the page captures, and the HTML compositions of the
+  screenshots and promo tiles.
 
 `pnpm assets:generate` renders the extension icons with the project's Chromium
 (`pnpm exec playwright install chromium`). With `--extension <dir>` it also
-renders the store images. Only the popup and the options page are captured from
-that unpacked build, against deterministic lookup fixtures. Everything else is
-drawn: the browser toolbar, the article, the side panel header, the context
-menu, the badge and the tooltip, as well as the Hacker News front page and
-thread, which are look-alikes with invented content. The generator still opens
-the real side panel to check that it loads the thread and to measure its frame.
+renders the store images. The popup and the options page are captured from that
+unpacked build, against deterministic lookup fixtures.
+
+Screenshot 1 shows a real pair: the public domain article
+[SQLite As An Application File Format](https://www.sqlite.org/appfileformat.html)
+and its [Hacker News discussion](https://news.ycombinator.com/item?id=18754634).
+The generator opens the live article, lets the real side panel look the
+discussion up, and fails if the panel does not show that item. It then captures
+both pages in a fresh, signed-out profile. The discussion includes the public
+user names and comments of its authors.
+
+Everything else is drawn with invented content: the browser toolbar, the side
+panel header, the context menu, the badge and the tooltip, the article in
+screenshots 2 and 4, the Hacker News front page and the promo tiles.
 
 Store images must show the published version, so build its tag in a separate
 worktree and pass that build. The current set shows v0.1.2, whose build output
@@ -323,14 +331,14 @@ git worktree add ../hn-split-v0.1.2 v0.1.2
 pnpm assets:generate --extension ../hn-split-v0.1.2/dist
 ```
 
-The run needs network access: the Hacker News pages in the images use the
-site's own stylesheet and icons, which belong to Hacker News and are downloaded
-instead of being kept in this repository.
+The run needs network access: screenshot 1 uses live pages, and the front page
+look-alike uses the site's own stylesheet and icons, which belong to Hacker
+News and are downloaded instead of being kept in this repository.
 
 A new run can differ from the committed set without a bug in the generator. The
-downloaded Hacker News files can change at any time, and the rendering depends
-on the macOS system fonts and the Chromium version. Regenerate on macOS and
-review the images before committing them.
+live pages and the downloaded files can change at any time, and the rendering
+depends on the macOS system fonts and the Chromium version. Regenerate on macOS
+and review the images before committing them.
 
 ## Generated store images
 
@@ -365,9 +373,10 @@ text for every surface that supports it (README, website, release posts).
 - **Small promo tile:** "Split for Hacker News, with an Article pane beside a
   Discussion pane."
 - **Marquee tile:** "Split for Hacker News. The discussion for the page you’re
-  reading, next to a Hacker News thread about deleting a cache."
-- **Screenshot 1:** "An article open beside its Hacker News thread in the side
-  panel, under the caption 'Read an article beside its HN discussion'."
+  reading, next to a short comment about caching and a reply to it."
+- **Screenshot 1:** "The SQLite article 'SQLite As An Application File Format'
+  open beside its Hacker News discussion in the side panel, under the caption
+  'Read an article beside its HN discussion'."
 - **Screenshot 2:** "Extension popup over an article with a main result, an
   alternative thread and the pointer on Open in side panel, under the caption
   'Find the exact Hacker News discussion'."

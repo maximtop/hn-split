@@ -14,7 +14,7 @@ import { chromium } from '@playwright/test';
 
 import { captureExtension } from './store-assets/capture.ts';
 import { buildCompositions } from './store-assets/compositions.ts';
-import { loadHnPages } from './store-assets/hn-pages.ts';
+import { loadFrontPage } from './store-assets/hn-pages.ts';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const IDENTITY_DIR = resolve(ROOT, 'assets/identity');
@@ -60,7 +60,7 @@ try {
         console.log('no --extension <dir> given, store images are left as they are');
     } else {
         await mkdir(STORE_DIR, { recursive: true });
-        const { captures, messages } = await captureExtension(resolve(extension), await loadHnPages());
+        const { captures, messages } = await captureExtension(resolve(extension), await loadFrontPage());
         for (const {
             file,
             width,
