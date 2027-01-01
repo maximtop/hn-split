@@ -171,18 +171,6 @@ describe('collectListingIssues', () => {
         expect(collectListingIssues(broken, base).join('\n')).toContain('reviewed must be a boolean');
     });
 
-    it('rejects a caption count other than the expected three', () => {
-        const broken = structuredClone(base);
-        broken.captions = broken.captions.slice(0, 2);
-        expect(collectListingIssues(broken, base).join('\n')).toContain('captions must contain exactly 3');
-    });
-
-    it('rejects a caption heading over the layout budget', () => {
-        const broken = structuredClone(base);
-        broken.captions[0]!.heading = 'A'.repeat(81);
-        expect(collectListingIssues(broken, base).join('\n')).toContain('over the layout budget of 80');
-    });
-
     it('rejects an assembled description under the Edge minimum', () => {
         const broken = structuredClone(base);
         broken.description = {

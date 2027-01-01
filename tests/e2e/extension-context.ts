@@ -13,7 +13,12 @@ import { chromium } from '@playwright/test';
 
 import { resolveBuildPath } from '../../scripts/lib/build-paths.ts';
 
-import type { BrowserContext, Page, Worker } from '@playwright/test';
+import type {
+    BrowserContext,
+    Page,
+    ViewportSize,
+    Worker,
+} from '@playwright/test';
 
 export const ARTICLE_ORIGIN = 'https://article.hn-split.example.com';
 
@@ -53,6 +58,21 @@ export interface ExtensionLaunchOptions {
      * honor Unix process locale overrides there.
      */
     catalogLocale?: string;
+
+    /**
+     * The unpacked extension directory; defaults to the canonical Chrome build.
+     */
+    extensionPath?: string;
+
+    /**
+     * The device pixel ratio of every page; defaults to Playwright's own.
+     */
+    deviceScaleFactor?: number;
+
+    /**
+     * The initial page size; defaults to Playwright's own.
+     */
+    viewport?: ViewportSize;
 }
 
 /**
@@ -123,14 +143,15 @@ async function createLocalizedExtensionCopy(
 }
 
 /**
- * Launches a fresh persistent Chromium context with the extension from the canonical Chrome build directory.
+ * Launches a fresh persistent Chromium context with an unpacked extension.
  *
- * @param options - Optional packaged catalog fixture configuration.
+ * @param options - Optional build, packaged catalog, and page configuration.
  */
 export async function launchExtensionContext(
     options: ExtensionLaunchOptions = {},
 ): Promise<ExtensionContext> {
-    const builtExtensionPath = resolveBuildPath(resolve(import.meta.dirname, '../..'), 'chrome');
+    const builtExtensionPath = options.extensionPath
+        ?? resolveBuildPath(resolve(import.meta.dirname, '../..'), 'chrome');
     const userDataDir = await mkdtemp(resolve(tmpdir(), 'hn-split-playwright-'));
     let localizedExtensionPath: string | null = null;
     try {
@@ -167,6 +188,8 @@ export async function launchExtensionContext(
             ...(executablePath === undefined ? {} : { executablePath }),
             headless: true,
             args,
+            ...(options.deviceScaleFactor === undefined ? {} : { deviceScaleFactor: options.deviceScaleFactor }),
+            ...(options.viewport === undefined ? {} : { viewport: options.viewport }),
             ...(chromeUiLanguage === undefined ? {} : { locale: chromeUiLanguage }),
             ...(browserEnvironment === undefined ? {} : { env: browserEnvironment }),
         });
@@ -342,8 +365,9 @@ export async function shimPopupBrowserCalls(
  *
  * @param extension - The launched extension context.
  * @param file - The extension page to open.
- * @param options - Color scheme and an optional hook that runs before navigation.
+ * @param options - Color scheme, page size, and an optional hook that runs before navigation.
  * @param options.colorScheme - The emulated color scheme; defaults to `light`.
+ * @param options.viewport - The page size; defaults to the one of the context.
  * @param options.beforeNavigate - A hook that receives the page before it navigates.
  */
 export async function openExtensionPage(
@@ -351,10 +375,14 @@ export async function openExtensionPage(
     file: 'popup.html' | 'options.html' | 'side-panel.html',
     options: {
         colorScheme?: 'light' | 'dark';
+        viewport?: ViewportSize;
         beforeNavigate?: (page: Page) => Promise<void>;
     } = {},
 ): Promise<Page> {
     const page = await extension.context.newPage();
+    if (options.viewport !== undefined) {
+        await page.setViewportSize(options.viewport);
+    }
     await page.emulateMedia({
         colorScheme: options.colorScheme ?? 'light',
         reducedMotion: 'reduce',

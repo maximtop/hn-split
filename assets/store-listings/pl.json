@@ -19,20 +19,6 @@
     "releaseNotes": {
         "v0.1.0": "Pierwsze publiczne wydanie. Znajdź dokładne dyskusje na Hacker News dotyczące czytanego artykułu, a następnie wybierz wynik w wyskakującym oknie, aby otworzyć go w sąsiedniej karcie, którą można połączyć z artykułem za pomocą Chrome Split View, albo w panelu bocznym przeglądarki. Zawiera menu kontekstowe linków „Otwórz w Split”, opcjonalny tryb otwierający dyskusje obok wybranych historii na Hacker News oraz opcjonalną plakietkę z liczbą komentarzy. Za darmo, bez telemetrii i kont."
     },
-    "captions": [
-        {
-            "heading": "Wybierz wynik i otwórz dyskusję",
-            "sub": "Zobacz dokładny wątek Hacker News dla strony, którą czytasz, z liczbą komentarzy i punktów."
-        },
-        {
-            "heading": "Domyślnie prywatne",
-            "sub": "Kontrole paska, śledzenie w panelu i kliknięcia historii są domyślnie wyłączone. „Sprawdź tę kartę” zezwala na jedno wyszukiwanie w panelu; tekst artykułu ani inna zawartość nigdy nie są odczytywane."
-        },
-        {
-            "heading": "Wygodnie w jasnym i ciemnym motywie",
-            "sub": "Wyskakujące okno podąża za schematem kolorów przeglądarki."
-        }
-    ],
     "searchTerms": [
         "hacker news",
         "hn",

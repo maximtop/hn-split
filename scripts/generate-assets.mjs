@@ -12,9 +12,9 @@ import { parseArgs } from 'node:util';
 
 import { chromium } from '@playwright/test';
 
-import { captureExtension } from './store-assets/capture.mjs';
-import { buildCompositions } from './store-assets/compositions.mjs';
-import { loadHnPages } from './store-assets/hn-pages.mjs';
+import { captureExtension } from './store-assets/capture.ts';
+import { buildCompositions } from './store-assets/compositions.ts';
+import { loadHnPages } from './store-assets/hn-pages.ts';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const IDENTITY_DIR = resolve(ROOT, 'assets/identity');
@@ -45,7 +45,6 @@ async function renderIcon(page, size, artSize = size) {
     console.log(`wrote ${out}`);
 }
 
-await mkdir(STORE_DIR, { recursive: true });
 await mkdir(ICONS_DIR, { recursive: true });
 
 const browser = await chromium.launch({ channel: 'chromium', headless: true });
@@ -60,6 +59,7 @@ try {
     if (extension === undefined) {
         console.log('no --extension <dir> given, store images are left as they are');
     } else {
+        await mkdir(STORE_DIR, { recursive: true });
         const { captures, messages } = await captureExtension(resolve(extension), await loadHnPages());
         for (const {
             file,

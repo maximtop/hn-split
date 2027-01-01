@@ -19,20 +19,6 @@
     "releaseNotes": {
         "v0.1.0": "Prima versiune publică. Găsiți discuțiile exacte de pe Hacker News pentru articolul pe care îl citiți și selectați un rezultat în fereastra pop-up pentru a-l deschide într-o filă adiacentă pe care o puteți asocia cu Chrome Split View sau în panoul lateral al browserului. Include elementul „Deschide în Split” din meniul contextual al linkurilor, un flux opțional care deschide discuțiile lângă poveștile selectate pe Hacker News și o insignă opțională cu numărul de comentarii. Gratuit, fără telemetrie, fără conturi."
     },
-    "captions": [
-        {
-            "heading": "Selectați un rezultat și deschideți discuția",
-            "sub": "Vedeți firul exact de pe Hacker News pentru pagina pe care o citiți, cu numărul de comentarii și puncte."
-        },
-        {
-            "heading": "Privat în mod implicit",
-            "sub": "Verificări în bară, urmărire în panou și clicuri pe știri sunt implicit dezactivate. „Verificați această filă” permite o căutare în panou; textul articolului și alt conținut nu sunt citite niciodată."
-        },
-        {
-            "heading": "Potrivit pentru teme luminoase și întunecate",
-            "sub": "Fereastra pop-up urmează schema de culori a browserului."
-        }
-    ],
     "searchTerms": [
         "hacker news",
         "hn",

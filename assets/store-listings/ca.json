@@ -19,20 +19,6 @@
     "releaseNotes": {
         "v0.1.0": "Primera versió pública. Trobeu les discussions exactes de Hacker News de l'article que llegiu i seleccioneu un resultat a la finestra emergent per obrir-lo en una pestanya adjacent que podeu emparellar amb Chrome Split View o al plafó lateral del navegador. Inclou l'element «Obre a Split» al menú contextual dels enllaços, un flux opcional que obre les discussions al costat de les històries en què feu clic a Hacker News, i una insígnia opcional amb el nombre de comentaris. Gratuït, sense telemetria, sense comptes."
     },
-    "captions": [
-        {
-            "heading": "Seleccioneu un resultat i obriu la discussió",
-            "sub": "Vegeu el fil exacte de Hacker News de la pàgina que llegiu, amb el nombre de comentaris i punts."
-        },
-        {
-            "heading": "Privat per defecte",
-            "sub": "Controls de barra, seguiment al plafó i clics a històries: desactivats per defecte. «Comprova aquesta pestanya» permet una consulta al plafó; mai es llegeixen text de l'article ni altres continguts."
-        },
-        {
-            "heading": "Còmode en clar i en fosc",
-            "sub": "La finestra emergent segueix l'esquema de colors del navegador."
-        }
-    ],
     "searchTerms": [
         "hacker news",
         "hn",

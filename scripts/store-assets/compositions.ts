@@ -1,17 +1,102 @@
 /**
  * @file HTML compositions of the store images: five 1280x800 screenshots and the two promo tiles.
  *
- * The browser toolbar, side panel header, context menu, badge and tooltip are drawn here; their extension strings come
- * from the captured build's catalog. Everything inside the popup, options page and side panel frame is a capture.
+ * Only the popup and the options page are captures of the extension. The browser toolbar, article, side panel header,
+ * context menu, badge and tooltip are drawn here, with extension strings from the captured build's catalog, and the
+ * Hacker News pages are look-alikes from `hn-pages.ts`.
  */
 
 import {
     ARTICLE,
     CAPTIONS,
+    HN_ORIGIN,
     STORY,
     THREAD,
     TOOLBAR_BADGE_NOTE,
-} from './content.mjs';
+} from './content.ts';
+
+import type { ThreadComment } from './content.ts';
+import type { MessageKey } from '../../src/shared/i18n.ts';
+
+/**
+ * English message catalog of the captured build.
+ */
+export type MessageCatalog = Record<MessageKey, { message: string }>;
+
+/**
+ * PNG data URIs of the pages shown in the images.
+ */
+export interface UiCaptures {
+    /**
+     * Popup with a found discussion.
+     */
+    popup: string;
+
+    /**
+     * Options page with every setting off.
+     */
+    options: string;
+
+    /**
+     * Look-alike discussion page at the size of the side panel frame.
+     */
+    sidePanel: string;
+
+    /**
+     * Look-alike Hacker News front page.
+     */
+    frontPage: string;
+}
+
+/**
+ * Material the images are composed from.
+ */
+export interface CompositionSources {
+    /**
+     * PNG data URIs of the captured pages.
+     */
+    captures: UiCaptures;
+
+    /**
+     * English catalog of the captured build.
+     */
+    messages: MessageCatalog;
+
+    /**
+     * Data URI of the logo mark.
+     */
+    logo: string;
+}
+
+/**
+ * Pixel size of one image.
+ */
+interface ImageSize {
+    /**
+     * Width in pixels.
+     */
+    width: number;
+
+    /**
+     * Height in pixels.
+     */
+    height: number;
+}
+
+/**
+ * One store image as a standalone document.
+ */
+export interface Composition extends ImageSize {
+    /**
+     * File name below `assets/store/`.
+     */
+    file: string;
+
+    /**
+     * Complete document that fills the viewport of the image size.
+     */
+    html: string;
+}
 
 const SLIDE_SIZE = { width: 1280, height: 800 };
 const SMALL_PROMO_SIZE = { width: 440, height: 280 };
@@ -24,7 +109,7 @@ body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(
 -webkit-font-smoothing:antialiased}`;
 
 const SLIDE_CSS = `${BASE_CSS}
-body{width:1280px;height:800px;display:flex;flex-direction:column;background:#fff}
+body{display:flex;flex-direction:column;background:#fff}
 .band{height:116px;flex:none;background:var(--ink);color:var(--cream);display:flex;align-items:center;
 padding:0 48px;gap:24px;border-bottom:8px solid var(--orange)}
 .band h1{margin:0;font-size:50px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
@@ -83,7 +168,7 @@ const OFF_BY_DEFAULT_CSS = `
 .view img{width:1226px;height:auto;display:block;align-self:flex-start;margin:-54px 0 0 27px}`;
 
 const SMALL_PROMO_CSS = `${BASE_CSS}
-body{width:440px;height:280px;background:var(--orange);padding:22px 20px 20px}
+body{background:var(--orange);padding:22px 20px 20px}
 h1{margin:0 0 18px;font-size:38px;line-height:1;letter-spacing:-.03em;font-weight:800;text-align:center;
 white-space:nowrap}
 .w{display:flex;gap:8px;height:182px}
@@ -94,9 +179,9 @@ i{display:block;height:12px;border-radius:6px;background:#b9b1a2;margin-bottom:1
 .w>div+div i{background:var(--cream)}.w>div+div i.r{margin-left:28px;background:var(--orange)}`;
 
 const MARQUEE_CSS = `${BASE_CSS}
-body{width:1400px;height:560px;display:flex;background:var(--orange)}
+body{display:flex;background:var(--orange)}
 .l{width:696px;padding:0 0 0 210px;display:flex;flex-direction:column;justify-content:center}
-.l h1{font-size:74px;line-height:1.02;letter-spacing:-.035em;font-weight:800;margin:24px 0 18px;white-space:nowrap}
+.l h1{font-size:74px;line-height:1.02;letter-spacing:-.035em;font-weight:800;margin:24px 0 18px;text-wrap:balance}
 .l p{font-size:27px;line-height:1.3;margin:0;font-weight:500}
 .r{flex:1;background:var(--cream);border-left:12px solid var(--ink);padding:86px 200px 0 40px}
 body .r h2{white-space:nowrap;font-size:21px;line-height:1.2;margin:0 0 6px;letter-spacing:-.01em}
@@ -108,10 +193,11 @@ body .r h2{white-space:nowrap;font-size:21px;line-height:1.2;margin:0 0 6px;lett
 /**
  * Draws one toolbar icon from an SVG path.
  *
- * @param {string} path Path data on a 24x24 grid.
- * @returns {string} SVG markup.
+ * @param path Path data on a 24x24 grid.
+ *
+ * @returns SVG markup.
  */
-function strokeIcon(path) {
+function strokeIcon(path: string): string {
     return [
         '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ',
         `stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg>`,
@@ -121,11 +207,12 @@ function strokeIcon(path) {
 /**
  * Draws a mouse pointer over a slide.
  *
- * @param {number} left Horizontal position in slide pixels.
- * @param {number} top Vertical position in slide pixels.
- * @returns {string} SVG markup.
+ * @param left Horizontal position in slide pixels.
+ * @param top Vertical position in slide pixels.
+ *
+ * @returns SVG markup.
  */
-function cursor(left, top) {
+function cursor(left: number, top: number): string {
     return [
         `<svg style="position:absolute;left:${left}px;top:${top}px;z-index:9" width="40" height="40" `,
         'viewBox="0 0 24 24"><path d="M5 2v18l4.6-4.4 3 6.6 3-1.4-3-6.4H19z" fill="#111" stroke="#fff" ',
@@ -136,12 +223,19 @@ function cursor(left, top) {
 /**
  * Builds the shared screenshot layout: a caption band above an interface that runs to the other three edges.
  *
- * @param {string} caption Benefit caption.
- * @param {string} body Markup below the band.
- * @param {{note?: string, css?: string}} [options] Right-aligned band note and slide-specific styles.
- * @returns {string} Complete document.
+ * @param caption Benefit caption.
+ * @param body Markup below the band.
+ * @param options Optional parts of the slide.
+ * @param options.note Right-aligned band note.
+ * @param options.css Slide-specific styles.
+ *
+ * @returns Complete document.
  */
-function slide(caption, body, { note = '', css = '' } = {}) {
+function slide(
+    caption: string,
+    body: string,
+    { note = '', css = '' }: { note?: string; css?: string } = {},
+): string {
     return [
         `<!doctype html><html lang="en"><meta charset="utf-8"><title>${caption}</title><style>${SLIDE_CSS}${css}`,
         `</style><body><div class="band"><h1>${caption}</h1>${note && `<p>${note}</p>`}</div>${body}</body></html>`,
@@ -149,19 +243,38 @@ function slide(caption, body, { note = '', css = '' } = {}) {
 }
 
 /**
+ * Names a store image after its content and pixel size.
+ *
+ * @param name File name without the size suffix and extension.
+ * @param size Pixel size of the image.
+ * @param html Complete document.
+ *
+ * @returns Store image.
+ */
+function composition(name: string, size: ImageSize, html: string): Composition {
+    return { file: `${name}-${size.width}x${size.height}.png`, ...size, html };
+}
+
+/**
  * Builds every store image as a standalone document.
  *
- * @param {object} sources Material the images are composed from.
- * @param {object} sources.captures PNG data URIs of the captured UI.
- * @param {object} sources.messages English catalog of the captured build.
- * @param {string} sources.logo Data URI of the logo mark.
- * @returns {Array<{file: string, width: number, height: number, html: string}>} Documents and their pixel sizes.
+ * @param sources Material the images are composed from.
+ *
+ * @returns Documents and their pixel sizes.
  */
-export function buildCompositions({ captures, messages, logo }) {
+export function buildCompositions(sources: CompositionSources): Composition[] {
+    const { captures, messages, logo } = sources;
     const extensionName = messages.extension_name.message;
     const badgeTooltip = messages.badge_comments_available.message.replace('%comments%', String(STORY.comments));
 
-    const toolbar = (url) => {
+    /**
+     * Draws the browser toolbar with the extension icon.
+     *
+     * @param url Address bar text.
+     *
+     * @returns Toolbar markup.
+     */
+    const toolbar = (url: string): string => {
         return [
             `<div class="bar"><div class="nav">${strokeIcon('M19 12H5m6-6-6 6 6 6')}`,
             `${strokeIcon('M5 12h14m-6-6 6 6-6 6')}${strokeIcon('M20 11a8 8 0 1 0-2 6m2-11v5h-5')}</div>`,
@@ -190,7 +303,7 @@ export function buildCompositions({ captures, messages, logo }) {
     ].join(''), { css: FIND_DISCUSSION_CSS });
 
     const openInSplit = slide(CAPTIONS.openInSplit, [
-        `${toolbar('news.ycombinator.com')}<div class="view hn"><img src="${captures.frontPage}" alt="">`,
+        `${toolbar(new URL(HN_ORIGIN).host)}<div class="view hn"><img src="${captures.frontPage}" alt="">`,
         '<div class="menu"><div>Open Link in New Tab</div><div>Open Link in New Window</div><hr>',
         '<div>Save Link As…</div><div>Copy Link Address</div><hr>',
         `<div class="on"><img src="${logo}" width="30" alt="">${messages.context_menu_open_in_split.message}</div>`,
@@ -217,24 +330,33 @@ export function buildCompositions({ captures, messages, logo }) {
         '<i style="width:90%"></i></div></div></body></html>',
     ].join('');
 
-    const comment = ({ user, text }, className) => {
-        return `<div class="${className}"><b>${user}</b><p>${text}</p></div>`;
+    /**
+     * Renders one comment of the marquee thread.
+     *
+     * @param threadComment Comment to render.
+     * @param className Styles of the comment block.
+     *
+     * @returns Comment markup.
+     */
+    const comment = (threadComment: ThreadComment, className: string): string => {
+        return `<div class="${className}"><b>${threadComment.user}</b><p>${threadComment.text}</p></div>`;
     };
     const marquee = [
         '<!doctype html><html lang="en"><meta charset="utf-8"><title>Marquee</title>',
         `<style>${MARQUEE_CSS}</style><body><div class="l"><img src="${logo}" width="84" alt="">`,
-        '<h1>Split for<br>Hacker News</h1><p>The discussion for the<br>page you’re reading.</p></div>',
+        `<h1>${extensionName}</h1>`,
+        '<p>The discussion for the<br>page you’re reading.</p></div>',
         `<div class="r"><h2>${ARTICLE.title}</h2><p class="m">${STORY.points} points · ${STORY.comments} comments</p>`,
         `${comment(THREAD[0], 'c')}${comment(THREAD[1], 'c n')}${comment(THREAD[3], 'c')}</div></body></html>`,
     ].join('');
 
     return [
-        { file: 'screenshot-1-side-by-side-1280x800.png', ...SLIDE_SIZE, html: sideBySide },
-        { file: 'screenshot-2-find-discussion-1280x800.png', ...SLIDE_SIZE, html: findDiscussion },
-        { file: 'screenshot-3-open-in-split-1280x800.png', ...SLIDE_SIZE, html: openInSplit },
-        { file: 'screenshot-4-toolbar-badge-1280x800.png', ...SLIDE_SIZE, html: toolbarBadge },
-        { file: 'screenshot-5-off-by-default-1280x800.png', ...SLIDE_SIZE, html: offByDefault },
-        { file: 'small-promo-440x280.png', ...SMALL_PROMO_SIZE, html: smallPromo },
-        { file: 'marquee-1400x560.png', ...MARQUEE_SIZE, html: marquee },
+        composition('screenshot-1-side-by-side', SLIDE_SIZE, sideBySide),
+        composition('screenshot-2-find-discussion', SLIDE_SIZE, findDiscussion),
+        composition('screenshot-3-open-in-split', SLIDE_SIZE, openInSplit),
+        composition('screenshot-4-toolbar-badge', SLIDE_SIZE, toolbarBadge),
+        composition('screenshot-5-off-by-default', SLIDE_SIZE, offByDefault),
+        composition('small-promo', SMALL_PROMO_SIZE, smallPromo),
+        composition('marquee', MARQUEE_SIZE, marquee),
     ];
 }

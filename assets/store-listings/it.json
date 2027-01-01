@@ -19,20 +19,6 @@
     "releaseNotes": {
         "v0.1.0": "Prima versione pubblica. Trova le discussioni esatte di Hacker News per l'articolo che stai leggendo, quindi seleziona un risultato nel popup per aprirlo in una scheda adiacente che puoi abbinare con Chrome Split View oppure nel pannello laterale del browser. Include la voce «Apri in Split» nel menu contestuale dei link, un flusso facoltativo che apre le discussioni accanto alle storie di Hacker News su cui fai clic e un badge facoltativo con il numero di commenti. Gratuito, senza telemetria, senza account."
     },
-    "captions": [
-        {
-            "heading": "Seleziona un risultato, apri la discussione",
-            "sub": "Vedi il thread esatto di Hacker News per la pagina che stai leggendo, con numero di commenti e punti."
-        },
-        {
-            "heading": "Privato per impostazione predefinita",
-            "sub": "Controlli barra, seguito laterale e clic sulle storie: spenti di base. «Controlla questa scheda» consente una ricerca laterale; testo dell'articolo e altri contenuti della pagina non sono mai letti."
-        },
-        {
-            "heading": "Perfetto in modalità chiara e scura",
-            "sub": "Il popup segue la combinazione di colori del tuo browser."
-        }
-    ],
     "searchTerms": [
         "hacker news",
         "hn",

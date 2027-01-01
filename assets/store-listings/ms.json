@@ -19,20 +19,6 @@
     "releaseNotes": {
         "v0.1.0": "Keluaran awam pertama. Cari perbincangan Hacker News yang tepat untuk artikel yang anda baca, kemudian pilih hasil dalam pop timbul untuk membukanya dalam tab bersebelahan yang boleh dipadankan dengan artikel menggunakan Chrome Split View, atau dalam panel sisi pelayar. Termasuk item “Buka dalam Split” dalam menu konteks pautan, aliran ikut serta yang membuka perbincangan di sebelah cerita yang diklik di Hacker News, dan lencana bar alat ikut serta dengan bilangan komen. Percuma, tiada telemetri, tiada akaun."
     },
-    "captions": [
-        {
-            "heading": "Pilih hasil, buka perbincangan",
-            "sub": "Lihat bebenang Hacker News yang tepat untuk halaman yang anda baca, dengan bilangan komen dan mata."
-        },
-        {
-            "heading": "Peribadi secara lalai",
-            "sub": "Semakan bar alat, penjejakan panel sisi dan klik cerita dimatikan secara lalai. “Semak tab ini” membenarkan satu carian dalam panel; teks artikel dan kandungan halaman lain tidak pernah dibaca."
-        },
-        {
-            "heading": "Selesa dalam tema cerah dan gelap",
-            "sub": "Tetingkap timbul mengikut skema warna pelayar anda."
-        }
-    ],
     "searchTerms": [
         "hacker news",
         "hn",

@@ -6,7 +6,7 @@ Find the Hacker News discussion behind the article you are reading, then open it
 
 [Homepage](https://maximtop.dev/extensions/split-for-hacker-news/) · [Source](https://github.com/maximtop/hn-split) · [Privacy](PRIVACY.md) · [Support](https://github.com/maximtop/hn-split/issues)
 
-![An article beside its Hacker News discussion in the Split for Hacker News side panel](assets/store/screenshot-1-side-by-side-1280x800.png)
+![An article open beside its Hacker News thread in the side panel, under the caption 'Read an article beside its HN discussion'.](assets/store/screenshot-1-side-by-side-1280x800.png)
 
 ## Highlights
 
@@ -39,7 +39,7 @@ Local diagnostics stay in session storage (at most 1,000 entries / 1 MiB), survi
 
 The steps above describe Chrome 140 or newer. Edge uses the Chromium side panel; Firefox 140 or newer uses Firefox Sidebar and omits the HN story-click shortcut and Chrome Split View guidance. Safari is not an implemented target. [Browser-specific store links](https://maximtop.dev/extensions/split-for-hacker-news/) are on the homepage.
 
-This README describes the current source. The public Chrome Web Store listing was still version 0.1.1 when checked on September 20, 2026; the source is 0.1.2. The v0.1.1 release tag already contains side-panel following and retained discussions, although its live Store description omits them. See the [public-copy audit and publication handoff](docs/public-copy.md).
+This README describes the current source. The public Chrome Web Store listing was version 0.1.2 when checked on January 1, 2027, the same version number as the source. The source also contains later changes that are not published yet. See the [public-copy audit and publication handoff](docs/public-copy.md).
 
 ## Product documentation
 

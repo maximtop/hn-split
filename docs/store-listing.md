@@ -118,16 +118,6 @@ Their captions live in the image generator
 4. See comment counts in your toolbar — Optional · Off by default
 5. Automatic checks are off by default
 
-Each listing file in `assets/store-listings/<code>.json` also holds three
-caption pairs (English below, mirrored in `en.json`). `pnpm store:validate`
-checks them, but the generator does not render them.
-
-1. Select a result, open the discussion
-2. Private by default — Toolbar checks, side-panel following, and story-click
-   handling are off by default. Check this tab permits one side-panel lookup;
-   article text and other page content are never read.
-3. At home in light and dark
-
 ## Support and contact
 
 | Field | Value |
@@ -316,9 +306,12 @@ answers above carry the explanation.
 
 `pnpm assets:generate` renders the extension icons with the project's Chromium
 (`pnpm exec playwright install chromium`). With `--extension <dir>` it also
-renders the store images, capturing the popup, options page and side panel from
-that unpacked build against deterministic lookup fixtures. The browser toolbar,
-side panel header, context menu, badge and tooltip are drawn.
+renders the store images. Only the popup and the options page are captured from
+that unpacked build, against deterministic lookup fixtures. Everything else is
+drawn: the browser toolbar, the article, the side panel header, the context
+menu, the badge and the tooltip, as well as the Hacker News front page and
+thread, which are look-alikes with invented content. The generator still opens
+the real side panel to check that it loads the thread and to measure its frame.
 
 Store images must show the published version, so build its tag in a separate
 worktree and pass that build. The current set shows v0.1.2, whose build output
@@ -332,8 +325,12 @@ pnpm assets:generate --extension ../hn-split-v0.1.2/dist
 
 The run needs network access: the Hacker News pages in the images use the
 site's own stylesheet and icons, which belong to Hacker News and are downloaded
-instead of being kept in this repository. The images use system fonts, so
-regenerate them on macOS to match the committed set.
+instead of being kept in this repository.
+
+A new run can differ from the committed set without a bug in the generator. The
+downloaded Hacker News files can change at any time, and the rendering depends
+on the macOS system fonts and the Chromium version. Regenerate on macOS and
+review the images before committing them.
 
 ## Generated store images
 
@@ -402,7 +399,7 @@ references. Chrome has no reviewer-notes field.
 | Summary | ≤132 chars, from manifest description | `extension_description` message (62 ✓) |
 | Detailed description | complies with keyword-spam policy | This doc, Full description |
 | Store icon | 128×128 | `public/icons/icon-128.png` |
-| Screenshots | 1–5 at 1280×800; localized sets optional | Upload `assets/store/screenshot-*.png` (5) once as Global screenshots; leave localized screenshots and videos empty for the initial release |
+| Screenshots | 1–5 at 1280×800; localized sets optional | Upload `assets/store/screenshot-*.png` (5) once as Global screenshots; leave localized screenshots and videos empty |
 | Small promo tile | 440×280 | `assets/store/small-promo-440x280.png` |
 | Marquee tile (optional) | 1400×560 | `assets/store/marquee-1400x560.png` |
 | Category | one primary | This doc, Identity (Tools) |
@@ -488,10 +485,9 @@ inventory, and per-store locale mappings live in
 
 - **Translations** live in `assets/store-listings/<code>.json`, one file per
   registry locale: the structured description (intro, the nine bullets,
-  disclaimer), release notes per version, the screenshot caption pairs, Edge
-  search terms, and App Store keywords. The short summary stays in the
-  message catalogs (`extension_description`), which the stores read from the
-  manifest.
+  disclaimer), release notes per version, Edge search terms, and App Store
+  keywords. The short summary stays in the message catalogs
+  (`extension_description`), which the stores read from the manifest.
 - **Publication gate:** Chrome derives its listing languages from the
   `_locales/<code>` directories in the uploaded package; the dashboard has no
   separate documented control for suppressing a packaged locale. The build
@@ -504,18 +500,16 @@ inventory, and per-store locale mappings live in
   every translation.
 - **Length budgets pass automatically:** `pnpm store:validate` (part of
   `pnpm check`) enforces the manifest summary limit (132) per catalog, the
-  Edge 250–10,000 description bounds and search-term budgets, the App Store
-  keyword/description/What's-New limits, and the caption layout budgets, for
-  every locale. Store locale coverage is explicit in
-  `scripts/lib/store-listings.ts`: all 40 codes resolve per store, with the
-  11 AMO-unsupported locales and four App-Store-unsupported locales
-  served by the en-US listing; see the exact inventory in `docs/locales.md`.
+  Edge 250–10,000 description bounds and search-term budgets, and the App Store
+  keyword/description/What's-New limits, for every locale. Store locale
+  coverage is explicit in `scripts/lib/store-listings.ts`: all 40 codes resolve
+  per store, with the 11 AMO-unsupported locales and four
+  App-Store-unsupported locales served by the en-US listing; see the exact inventory in `docs/locales.md`.
 - **Paste-ready copy:** `pnpm store:render <store> <locale>` prints the fields
   relevant to that store for one shipped locale submission. For Chrome it
-  omits release notes and screenshot captions because those are not dashboard
-  text fields.
-- **Images are English only:** the generator keeps its own captions, so a
-  caption change in a listing file does not change the store images.
+  omits release notes because they are not a dashboard text field.
+- **Images are English only:** their captions live in the generator, not in the
+  listing files.
 - Translations must preserve the reviewed claims of this document exactly —
   especially the Algolia data flow, no-telemetry, off-by-default, and
   unofficial statements. The validator enforces the structural parts (bullet

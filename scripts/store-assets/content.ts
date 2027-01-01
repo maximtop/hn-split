@@ -2,8 +2,72 @@
  * @file Copy and invented data shown in the store images. No real people, sites or threads.
  *
  * The screenshot captions live here, not in `assets/store-listings/`: the images are English only and are uploaded as
- * the Global set, while each listing file carries its own three caption pairs that this generator does not read.
+ * the Global set.
  */
+
+/**
+ * One story row of a Hacker News page.
+ */
+export interface FrontPageStory {
+    /**
+     * Story title.
+     */
+    title: string;
+
+    /**
+     * Host of the linked article.
+     */
+    host: string;
+
+    /**
+     * Number of points.
+     */
+    points: number;
+
+    /**
+     * Name of the submitter.
+     */
+    user: string;
+
+    /**
+     * Relative submission time.
+     */
+    age: string;
+
+    /**
+     * Number of comments.
+     */
+    comments: number;
+}
+
+/**
+ * One comment of the discussion.
+ */
+export interface ThreadComment {
+    /**
+     * Nesting level, zero for a top-level comment.
+     */
+    depth: number;
+
+    /**
+     * Name of the commenter.
+     */
+    user: string;
+
+    /**
+     * Relative comment time.
+     */
+    age: string;
+
+    /**
+     * Comment body.
+     */
+    text: string;
+}
+
+export const HN_ORIGIN = 'https://news.ycombinator.com';
+
+const ARTICLE_URL = 'https://fieldnotes.example.com/we-deleted-our-cache';
 
 export const CAPTIONS = {
     sideBySide: 'Read an article beside its HN discussion',
@@ -16,8 +80,8 @@ export const CAPTIONS = {
 export const TOOLBAR_BADGE_NOTE = 'Optional · Off by default';
 
 export const ARTICLE = {
-    url: 'https://fieldnotes.example.com/we-deleted-our-cache',
-    host: 'fieldnotes.example.com',
+    url: ARTICLE_URL,
+    host: new URL(ARTICLE_URL).host,
     title: 'We deleted our cache and the site got faster',
     kicker: 'Field Notes · 6 min read',
     lead: 'Last spring our product pages took half a second to load. We blamed the database, so we put a bigger cache '
@@ -84,7 +148,7 @@ export const THREAD = [
         age: '1 hour ago',
         text: 'Correctness is a feature users notice.',
     },
-];
+] as const satisfies readonly ThreadComment[];
 
 export const FRONT_PAGE = [
     {
@@ -143,4 +207,4 @@ export const FRONT_PAGE = [
         age: '10 hours ago',
         comments: 41,
     },
-];
+] as const satisfies readonly FrontPageStory[];

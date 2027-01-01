@@ -19,20 +19,6 @@
     "releaseNotes": {
         "v0.1.0": "Bản phát hành công khai đầu tiên. Tìm đúng các cuộc thảo luận Hacker News cho bài viết bạn đang đọc, rồi chọn một kết quả trong cửa sổ bật lên để mở trong thẻ liền kề mà bạn có thể ghép với bài viết bằng Chrome Split View, hoặc trong bảng bên của trình duyệt. Bao gồm mục “Mở trong Split” trong menu ngữ cảnh của liên kết, tính năng chọn tham gia mở cuộc thảo luận bên cạnh tin được nhấp trên Hacker News và huy hiệu chọn tham gia trên thanh công cụ kèm số bình luận. Miễn phí, không đo từ xa, không tài khoản."
     },
-    "captions": [
-        {
-            "heading": "Chọn kết quả, mở cuộc thảo luận",
-            "sub": "Xem đúng chủ đề Hacker News cho trang bạn đang đọc, kèm số bình luận và điểm."
-        },
-        {
-            "heading": "Riêng tư theo mặc định",
-            "sub": "Kiểm tra thanh công cụ, theo dõi trong bảng bên và lượt nhấp vào tin tắt mặc định. “Kiểm tra thẻ này” cho phép một lượt tra cứu trong bảng; văn bản bài viết và nội dung khác không bao giờ được đọc."
-        },
-        {
-            "heading": "Thoải mái ở giao diện sáng và tối",
-            "sub": "Cửa sổ bật lên tuân theo bảng phối màu của trình duyệt."
-        }
-    ],
     "searchTerms": [
         "hacker news",
         "hn",

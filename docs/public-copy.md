@@ -42,8 +42,8 @@ Edge changes were submitted. No binary release was performed.
 | Landing privacy | Only two settings documented; embedded cookies equated with normal tabs; CSP consequence omitted | Document all three settings, one-shot check, session TTLs, retained documents, cookie-policy dependence, and full header-rule scope |
 | Options | Current English privacy_note, side_panel_notice, and three settings match the code and v0.1.1 tag | Existing text retained; it describes profile-wide subframes and last-panel removal. Full policy supplies exact header names, CSP consequence, network/storage details |
 | Policy | “Sends nothing off the device” in story-click explanation and absolute “no personally identifiable data” statement were too broad | Distinguish local click handling from page requests; explain that eligible public URLs need not be anonymous |
-| First visual | README and landing show a popup result list, not an article and real HN discussion side by side | Recheck the previously completed acceptance item; capture a real article → selected thread pair before declaring the visual criterion complete |
-| Social preview | Local marquee exists (1400×560), and depicts an illustrative split browser | Upload to GitHub social preview separately; repository setting was not changed or verified here |
+| First visual | README shows an article beside its discussion in the side panel, but both are invented look-alikes; the landing page showed a popup result list when checked on September 20 | The criterion asks for a real article and thread, so it stays open. Recheck the previously completed acceptance item; capture a real article → selected thread pair before declaring the visual criterion complete |
+| Social preview | Local marquee exists (1400×560), and shows the name beside an invented Hacker News thread | Upload to GitHub social preview separately; repository setting was not changed or verified here |
 
 The current source base is `4cc6163` (version 0.1.2). Release tag `v0.1.1`
 (`67dde27`) contains `side-panel-follow-controller.ts`, retained frames, and
@@ -135,5 +135,5 @@ alter extension UI strings or permissions.
 1. Resolve or assess the baseline story-click E2E failure, then review and merge the two PRs separately; no automatic merge or site publication is part of this handoff.
 2. Translate and review the new English listing claims in the other 39 locales before publishing those updates. Existing `reviewed` flags certify the earlier revision, not this new copy. Runtime options translations were not changed.
 3. Publish the approved landing copy and update the approved Store description, homepage, support and policy fields; check the resulting live pages and actual installed package.
-4. Upload the GitHub social preview separately and verify it. Capture a real article/discussion first visual; the current popup-only screenshot does not prove that criterion.
+4. Upload the GitHub social preview separately and verify it. Capture a real article/discussion first visual; the current README screenshot shows the side-by-side layout with an invented article and thread, which does not prove that criterion.
 5. Keep MT-997 In Progress until the external actions and all acceptance criteria are verified.

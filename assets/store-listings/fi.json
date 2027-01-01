@@ -19,20 +19,6 @@
     "releaseNotes": {
         "v0.1.0": "Ensimmäinen julkinen julkaisu. Löydä lukemasi artikkelin täsmälliset Hacker News -keskustelut ja valitse sitten ponnahdusikkunasta tulos, joka avataan viereiseen, Chrome Split View -toiminnolla artikkeliin yhdistettävään välilehteen tai selaimen sivupaneeliin. Sisältää linkkien ”Avaa Splitissä” -pikavalikon, valinnaisen toiminnon, joka avaa keskustelut valittujen Hacker News -juttujen viereen, sekä valinnaisen kommenttimäärän näyttävän työkalupalkin merkin. Ilmainen, ei telemetriaa tai tilejä."
     },
-    "captions": [
-        {
-            "heading": "Valitse tulos ja avaa keskustelu",
-            "sub": "Näe lukemasi sivun täsmällinen Hacker News -ketju kommenttien ja pisteiden määrineen."
-        },
-        {
-            "heading": "Oletuksena yksityinen",
-            "sub": "Työkalutarkistukset, sivupaneeliseuranta ja tarinaklikkaukset ovat oletuksena pois. ”Tarkista tämä välilehti” sallii yhden sivupaneelihaun; artikkelitekstiä tai sivun muuta sisältöä ei koskaan lueta."
-        },
-        {
-            "heading": "Toimii vaaleassa ja tummassa tilassa",
-            "sub": "Ponnahdusikkuna noudattaa selaimesi väriteemaa."
-        }
-    ],
     "searchTerms": [
         "hacker news",
         "hn",

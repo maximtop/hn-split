@@ -19,20 +19,6 @@
     "releaseNotes": {
         "v0.1.0": "Første offentlige utgivelse. Finn de nøyaktige Hacker News-diskusjonene for artikkelen du leser, og velg deretter et resultat i popupvinduet for å åpne det i en tilstøtende fane som du kan koble med Chrome Split View, eller i nettleserens sidepanel. Inneholder menypunktet «Åpne i Split» i lenkenes høyreklikkmeny, en valgfri flyt som åpner diskusjoner ved siden av historier på Hacker News som du klikker på, og et valgfritt merke med antall kommentarer. Gratis, ingen telemetri, ingen kontoer."
     },
-    "captions": [
-        {
-            "heading": "Velg et resultat, og åpne diskusjonen",
-            "sub": "Se den nøyaktige Hacker News-tråden for siden du leser, med antall kommentarer og poeng."
-        },
-        {
-            "heading": "Privat som standard",
-            "sub": "Verktøykontroller, sidepanelfølging og historieklikk er av som standard. «Sjekk denne fanen» tillater ett oppslag i panelet; artikkeltekst og annet sideinnhold leses aldri."
-        },
-        {
-            "heading": "Hjemme i både lyst og mørkt",
-            "sub": "Popupen følger nettleserens fargeskjema."
-        }
-    ],
     "searchTerms": [
         "hacker news",
         "hn",
