@@ -19,20 +19,6 @@
     "releaseNotes": {
         "v0.1.0": "First public release. Find exact Hacker News discussions for the article you are reading, then select a result in the popup to open it in an adjacent tab you can pair with Chrome Split View or in the browser side panel. Includes the Open in Split link context menu, an opt-in flow that opens discussions beside story clicks on Hacker News, and an opt-in comment-count toolbar badge. Free, no telemetry, no accounts."
     },
-    "captions": [
-        {
-            "heading": "Select a result, open the discussion",
-            "sub": "See the exact Hacker News thread for the page you are reading, with comment and point counts."
-        },
-        {
-            "heading": "Private by default",
-            "sub": "Toolbar checks, side-panel following, and story-click handling are off by default. Check this tab permits one side-panel lookup; article text and other page content are never read."
-        },
-        {
-            "heading": "At home in light and dark",
-            "sub": "The popup follows your browser color scheme."
-        }
-    ],
     "searchTerms": [
         "hacker news",
         "hn",

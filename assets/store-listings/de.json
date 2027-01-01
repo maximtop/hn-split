@@ -19,20 +19,6 @@
     "releaseNotes": {
         "v0.1.0": "Erste öffentliche Version. Finden Sie die exakten Hacker-News-Diskussionen zum Artikel, den Sie lesen, und wählen Sie dann im Pop-up ein Ergebnis aus, um es in einem benachbarten Tab, den Sie über Chrome Split View mit dem Artikel verbinden können, oder in der Seitenleiste des Browsers zu öffnen. Enthält den Menüpunkt „In Split öffnen“ im Kontextmenü von Links, einen optionalen Ablauf, der Diskussionen neben angeklickten Storys auf Hacker News öffnet, und ein optionales Badge mit der Kommentarzahl. Kostenlos, ohne Telemetrie, ohne Konten."
     },
-    "captions": [
-        {
-            "heading": "Ergebnis auswählen, Diskussion öffnen",
-            "sub": "Sehen Sie den exakten Hacker-News-Thread zur Seite, die Sie lesen, mit Kommentar- und Punktzahlen."
-        },
-        {
-            "heading": "Standardmäßig privat",
-            "sub": "Symbolleistenprüfungen, Seitenleistenfolge und Story-Klicks sind standardmäßig aus. „Diesen Tab prüfen“ erlaubt eine Suche in der Seitenleiste; Artikeltext und andere Seiteninhalte werden nie gelesen."
-        },
-        {
-            "heading": "Passt zu hellen und dunklen Designs",
-            "sub": "Das Pop-up folgt dem Farbschema Ihres Browsers."
-        }
-    ],
     "searchTerms": [
         "hacker news",
         "hn",

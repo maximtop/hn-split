@@ -19,20 +19,6 @@
     "releaseNotes": {
         "v0.1.0": "Rilis publik pertama. Temukan diskusi Hacker News yang tepat untuk artikel yang Anda baca, lalu pilih hasil di popup untuk membukanya di tab bersebelahan yang dapat dipasangkan dengan artikel menggunakan Chrome Split View, atau di panel samping browser. Menyertakan item “Buka di Split” di menu konteks tautan, alur opt-in yang membuka diskusi di samping cerita yang diklik di Hacker News, dan lencana bilah alat opt-in dengan jumlah komentar. Gratis, tanpa telemetri, tanpa akun."
     },
-    "captions": [
-        {
-            "heading": "Pilih hasil, buka diskusi",
-            "sub": "Lihat utas Hacker News yang tepat untuk halaman yang Anda baca, dengan jumlah komentar dan poin."
-        },
-        {
-            "heading": "Privat secara default",
-            "sub": "Pemeriksaan bilah alat, mengikuti tab di panel, dan klik cerita nonaktif secara default. “Periksa tab ini” mengizinkan satu pencarian di panel; teks artikel dan konten lain tidak pernah dibaca."
-        },
-        {
-            "heading": "Nyaman di tema terang dan gelap",
-            "sub": "Popup mengikuti skema warna browser Anda."
-        }
-    ],
     "searchTerms": [
         "hacker news",
         "hn",

@@ -19,20 +19,6 @@
     "releaseNotes": {
         "v0.1.0": "Unang pampublikong release. Hanapin ang eksaktong mga talakayan sa Hacker News para sa artikulong binabasa mo, saka pumili ng resulta sa popup para buksan ito sa katabing tab na maipapares mo sa artikulo gamit ang Chrome Split View, o sa side panel ng browser. Kasama ang “Buksan sa Split” sa context menu ng mga link, isang opt-in na flow na nagbubukas ng mga talakayan sa tabi ng mga na-click na kuwento sa Hacker News, at isang opt-in na badge sa toolbar na may bilang ng mga komento. Libre, walang telemetry, walang account."
     },
-    "captions": [
-        {
-            "heading": "Pumili ng resulta, buksan ang talakayan",
-            "sub": "Tingnan ang eksaktong thread sa Hacker News para sa pahinang binabasa mo, kasama ang bilang ng komento at puntos."
-        },
-        {
-            "heading": "Pribado bilang default",
-            "sub": "Default na naka-off: toolbar checks, side-panel follow, at story clicks. Ang “Suriin ang tab na ito” ay isang panel lookup lang; hindi kailanman binabasa ang teksto ng artikulo o ibang nilalaman."
-        },
-        {
-            "heading": "Komportable sa maliwanag at madilim",
-            "sub": "Sinusunod ng popup ang color scheme ng iyong browser."
-        }
-    ],
     "searchTerms": [
         "hacker news",
         "hn",

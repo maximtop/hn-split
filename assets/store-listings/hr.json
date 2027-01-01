@@ -19,20 +19,6 @@
     "releaseNotes": {
         "v0.1.0": "Prvo javno izdanje. Pronađite točne rasprave na Hacker Newsu za članak koji čitate, a zatim odaberite rezultat u skočnom prozoru kako biste ga otvorili u susjednoj kartici koju možete upariti s člankom pomoću Chrome Split Viewa ili u bočnoj ploči preglednika. Uključuje kontekstni izbornik poveznica „Otvori u Splitu“, neobaveznu mogućnost koja otvara rasprave uz odabrane priče na Hacker Newsu i neobaveznu značku s brojem komentara. Besplatno, bez telemetrije ili računa."
     },
-    "captions": [
-        {
-            "heading": "Odaberite rezultat i otvorite raspravu",
-            "sub": "Pogledajte točnu Hacker News raspravu za stranicu koju čitate, s brojem komentara i bodova."
-        },
-        {
-            "heading": "Privatno prema zadanim postavkama",
-            "sub": "Provjere alatne trake, praćenje u bočnoj ploči i klikovi na priče zadano su isključeni. „Provjeri ovu karticu” dopušta jedno pretraživanje u ploči; tekst članka i drugi sadržaj nikada se ne čitaju."
-        },
-        {
-            "heading": "Ugodno u svijetloj i tamnoj temi",
-            "sub": "Skočni prozor prati shemu boja vašeg preglednika."
-        }
-    ],
     "searchTerms": [
         "hacker news",
         "hn",

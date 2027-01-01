@@ -108,18 +108,15 @@ uses it.
 
 ### Screenshot captions
 
-The captions are embedded in the captured screenshots by
-`pnpm assets:generate`, which reads them from
-`assets/store-listings/<code>.json` (English below, mirrored in `en.json`),
-so screenshots and listing captions share one source; a caption change
-regenerates imagery, and `pnpm assets:generate --locale <code>` renders the
-translated captions.
+The store images are English only and are uploaded once as the Global set.
+Their captions live in the image generator
+([`scripts/store-assets/content.mjs`](../scripts/store-assets/content.mjs)):
 
-1. Select a result, open the discussion
-2. Private by default — Toolbar checks, side-panel following, and story-click
-   handling are off by default. Check this tab permits one side-panel lookup;
-   article text and other page content are never read.
-3. At home in light and dark
+1. Read an article beside its HN discussion
+2. Find the exact Hacker News discussion
+3. Open a link with its discussion
+4. See comment counts in your toolbar — Optional · Off by default
+5. Automatic checks are off by default
 
 ## Support and contact
 
@@ -300,18 +297,48 @@ answers above carry the explanation.
 
 ## Source assets
 
-Vector sources live in [`assets/identity/`](../assets/identity/):
+- [`assets/identity/logo-mark.svg`](../assets/identity/logo-mark.svg) — the
+  mark: a rounded tile split into a light article pane and an orange discussion
+  pane. An original mark with no third-party brand elements.
+- [`scripts/store-assets/`](../scripts/store-assets/) — the image copy
+  and invented content, the page captures, and the HTML compositions of the
+  screenshots and promo tiles.
 
-- `logo-mark.svg` — the mark: a rounded tile split into a light article pane
-  and an orange discussion pane. An original mark with no third-party brand
-  elements.
-- `promo-small.svg`, `promo-marquee.svg` — promotional tile compositions.
+`pnpm assets:generate` renders the extension icons with the project's Chromium
+(`pnpm exec playwright install chromium`). With `--extension <dir>` it also
+renders the store images. The popup and the options page are captured from that
+unpacked build, against deterministic lookup fixtures.
 
-`pnpm assets:generate` renders every store dimension from those sources with
-the project's Chromium (no extra dependencies): it writes the extension icons,
-builds `build/chrome`, and captures the store screenshots from the real built popup and
-options pages against deterministic lookup fixtures. Regenerate and commit the
-PNGs whenever the sources or the captured UI change.
+Screenshot 1 shows a real pair: the public domain article
+[SQLite As An Application File Format](https://www.sqlite.org/appfileformat.html)
+and its [Hacker News discussion](https://news.ycombinator.com/item?id=18754634).
+The generator opens the live article, lets the real side panel look the
+discussion up, and fails if the panel does not show that item. It then captures
+both pages in a fresh, signed-out profile and blurs the user names. The public
+comments stay readable.
+
+Everything else is drawn with invented content: the browser toolbar, the side
+panel header, the context menu, the badge and the tooltip, the article in
+screenshots 2 and 4, the Hacker News front page and the promo tiles.
+
+Store images must show the published version, so build its tag in a separate
+worktree and pass that build. The current set shows v0.1.2, whose build output
+is `dist/`:
+
+```sh
+git worktree add ../hn-split-v0.1.2 v0.1.2
+(cd ../hn-split-v0.1.2 && pnpm install --frozen-lockfile && pnpm build)
+pnpm assets:generate --extension ../hn-split-v0.1.2/dist
+```
+
+The run needs network access: screenshot 1 uses live pages, and the front page
+look-alike uses the site's own stylesheet and icons, which belong to Hacker
+News and are downloaded instead of being kept in this repository.
+
+A new run can differ from the committed set without a bug in the generator. The
+live pages and the downloaded files can change at any time, and the rendering
+depends on the macOS system fonts and the Chromium version. Regenerate on macOS
+and review the images before committing them.
 
 ## Generated store images
 
@@ -324,9 +351,11 @@ Chrome Web Store dimensions current as of 2026-08-03
 | `public/icons/icon-{16,32,48}.png` | 16/32/48 | Manifest and toolbar icons |
 | `assets/store/small-promo-440x280.png` | 440×280 | Small promo tile |
 | `assets/store/marquee-1400x560.png` | 1400×560 | Marquee promo tile |
-| `assets/store/screenshot-1-discussion-1280x800.png` | 1280×800 | Screenshot 1 |
-| `assets/store/screenshot-2-private-defaults-1280x800.png` | 1280×800 | Screenshot 2 |
-| `assets/store/screenshot-3-dark-1280x800.png` | 1280×800 | Screenshot 3 |
+| `assets/store/screenshot-1-side-by-side-1280x800.png` | 1280×800 | Screenshot 1 |
+| `assets/store/screenshot-2-find-discussion-1280x800.png` | 1280×800 | Screenshot 2 |
+| `assets/store/screenshot-3-open-in-split-1280x800.png` | 1280×800 | Screenshot 3 |
+| `assets/store/screenshot-4-toolbar-badge-1280x800.png` | 1280×800 | Screenshot 4 |
+| `assets/store/screenshot-5-off-by-default-1280x800.png` | 1280×800 | Screenshot 5 |
 
 The same set serves Edge (440×280 and 1400×560 tiles, 1280×800 screenshots,
 maximum 6). Edge recommends a 300×300 logo and accepts a 128×128 minimum;
@@ -341,22 +370,24 @@ text for every surface that supports it (README, website, release posts).
 
 - **Icon / logo mark:** "Split for Hacker News logo: a rounded tile split into
   a light article pane and an orange discussion pane."
-- **Small promo tile:** "Split for Hacker News. Open the discussion behind the
-  article you are reading. Free, no telemetry, unofficial."
-- **Marquee tile:** "Split for Hacker News beside a browser window split
-  between an article and its orange Hacker News discussion pane. Find and open
-  the Hacker News discussion for the article you are reading."
-- **Screenshot 1:** "Extension popup titled Hacker News discussion showing an
-  Open discussion button with 128 comments and 342 points, plus an
-  alternative thread, next to the caption 'Select a result, open the
-  discussion'."
-- **Screenshot 2:** "Options page with separate automatic toolbar badge,
-  side-panel follow, and Hacker News story-click switches off by default, under
-  the caption 'Private by default' and the explanation that Check this tab
-  permits one side-panel lookup while article text and other page content are
-  never read."
-- **Screenshot 3:** "The same popup in dark mode under the caption 'At home in
-  light and dark'."
+- **Small promo tile:** "Split for Hacker News, with an Article pane beside a
+  Discussion pane."
+- **Marquee tile:** "Split for Hacker News. The discussion for the page you’re
+  reading, next to a short comment about caching and a reply to it."
+- **Screenshot 1:** "The SQLite article 'SQLite As An Application File Format'
+  open beside its Hacker News discussion in the side panel, under the caption
+  'Read an article beside its HN discussion'."
+- **Screenshot 2:** "Extension popup over an article with a main result, an
+  alternative thread and the pointer on Open in side panel, under the caption
+  'Find the exact Hacker News discussion'."
+- **Screenshot 3:** "Context menu on a Hacker News story with Open in Split
+  selected, under the caption 'Open a link with its discussion'."
+- **Screenshot 4:** "Dark browser toolbar with a 128 badge on the extension
+  icon, under the caption 'See comment counts in your toolbar' and the note
+  'Optional · Off by default'."
+- **Screenshot 5:** "Options page with the automatic toolbar badge and
+  side-panel follow switches off, under the caption 'Automatic checks are off
+  by default'."
 
 ## Store requirement matrices
 
@@ -377,7 +408,7 @@ references. Chrome has no reviewer-notes field.
 | Summary | ≤132 chars, from manifest description | `extension_description` message (62 ✓) |
 | Detailed description | complies with keyword-spam policy | This doc, Full description |
 | Store icon | 128×128 | `public/icons/icon-128.png` |
-| Screenshots | 1–5 at 1280×800; localized sets optional | Upload `assets/store/screenshot-*.png` (3) once as Global screenshots; leave localized screenshots and videos empty for the initial release |
+| Screenshots | 1–5 at 1280×800; localized sets optional | Upload `assets/store/screenshot-*.png` (5) once as Global screenshots; leave localized screenshots and videos empty |
 | Small promo tile | 440×280 | `assets/store/small-promo-440x280.png` |
 | Marquee tile (optional) | 1400×560 | `assets/store/marquee-1400x560.png` |
 | Category | one primary | This doc, Identity (Tools) |
@@ -393,7 +424,7 @@ The Chrome Web Store Store Listing page has no separate release-notes or
 screenshot-caption text field. `pnpm store:render chrome <locale>` therefore
 prints the manifest-derived name and summary for verification plus only the
 localized detailed description that must be pasted. Screenshot captions are
-already embedded in the three committed PNGs; upload those files once under
+already embedded in the five committed PNGs; upload those files once under
 **Global screenshots** so all 40 locale listings inherit them.
 
 ### Microsoft Edge Add-ons
@@ -463,10 +494,9 @@ inventory, and per-store locale mappings live in
 
 - **Translations** live in `assets/store-listings/<code>.json`, one file per
   registry locale: the structured description (intro, the nine bullets,
-  disclaimer), release notes per version, the screenshot caption pairs, Edge
-  search terms, and App Store keywords. The short summary stays in the
-  message catalogs (`extension_description`), which the stores read from the
-  manifest.
+  disclaimer), release notes per version, Edge search terms, and App Store
+  keywords. The short summary stays in the message catalogs
+  (`extension_description`), which the stores read from the manifest.
 - **Publication gate:** Chrome derives its listing languages from the
   `_locales/<code>` directories in the uploaded package; the dashboard has no
   separate documented control for suppressing a packaged locale. The build
@@ -479,20 +509,16 @@ inventory, and per-store locale mappings live in
   every translation.
 - **Length budgets pass automatically:** `pnpm store:validate` (part of
   `pnpm check`) enforces the manifest summary limit (132) per catalog, the
-  Edge 250–10,000 description bounds and search-term budgets, the App Store
-  keyword/description/What's-New limits, and the caption layout budgets, for
-  every locale. Store locale coverage is explicit in
-  `scripts/lib/store-listings.ts`: all 40 codes resolve per store, with the
-  11 AMO-unsupported locales and four App-Store-unsupported locales
-  served by the en-US listing; see the exact inventory in `docs/locales.md`.
+  Edge 250–10,000 description bounds and search-term budgets, and the App Store
+  keyword/description/What's-New limits, for every locale. Store locale
+  coverage is explicit in `scripts/lib/store-listings.ts`: all 40 codes resolve
+  per store, with the 11 AMO-unsupported locales and four
+  App-Store-unsupported locales served by the en-US listing; see the exact inventory in `docs/locales.md`.
 - **Paste-ready copy:** `pnpm store:render <store> <locale>` prints the fields
   relevant to that store for one shipped locale submission. For Chrome it
-  omits release notes and screenshot captions because those are not dashboard
-  text fields.
-- **Captions regenerate imagery:** the generator reads captions from the
-  listing files, and `pnpm assets:generate --locale <code>` renders that
-  locale's screenshots to `build/store-assets/<code>/`; a caption change
-  regenerates imagery.
+  omits release notes because they are not a dashboard text field.
+- **Images are English only:** their captions live in the generator, not in the
+  listing files.
 - Translations must preserve the reviewed claims of this document exactly —
   especially the Algolia data flow, no-telemetry, off-by-default, and
   unofficial statements. The validator enforces the structural parts (bullet

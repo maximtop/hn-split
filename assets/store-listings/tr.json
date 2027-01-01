@@ -19,20 +19,6 @@
     "releaseNotes": {
         "v0.1.0": "İlk genel sürüm. Okuduğunuz makalenin tam Hacker News tartışmalarını bulun, ardından açılır pencerede bir sonuç seçerek Chrome Split View ile makaleyle eşleştirebileceğiniz bitişik bir sekmede veya tarayıcının yan panelinde açın. Bağlantıların “Split'te aç” bağlam menüsünü, Hacker News'te seçilen haberlerin yanında tartışmaları açan isteğe bağlı bir akışı ve yorum sayısını gösteren isteğe bağlı bir araç çubuğu rozetini içerir. Ücretsiz, telemetri veya hesap yok."
     },
-    "captions": [
-        {
-            "heading": "Bir sonuç seçin, tartışmayı açın",
-            "sub": "Okuduğunuz sayfanın tam Hacker News konusunu, yorum ve puan sayılarıyla görün."
-        },
-        {
-            "heading": "Varsayılan olarak gizli",
-            "sub": "Araç çubuğu kontrolleri, yan panel takibi ve hikâye tıklaması varsayılan olarak kapalıdır. “Bu sekmeyi kontrol et” panelde tek aramaya izin verir; makale metni ve diğer sayfa içeriği asla okunmaz."
-        },
-        {
-            "heading": "Açık ve koyu temalarla uyumlu",
-            "sub": "Açılır pencere tarayıcınızın renk düzenini izler."
-        }
-    ],
     "searchTerms": [
         "hacker news",
         "hn",

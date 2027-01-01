@@ -19,20 +19,6 @@
     "releaseNotes": {
         "v0.1.0": "Prvé verejné vydanie. Nájdite presné diskusie na Hacker News k článku, ktorý čítate, a potom vo vyskakovacom okne vyberte výsledok, ktorý sa má otvoriť na susednej karte spárovateľnej s článkom cez Chrome Split View alebo v bočnom paneli prehliadača. Obsahuje kontextovú ponuku odkazov „Otvoriť v Splite“, voliteľný režim otvárajúci diskusie vedľa vybraných príbehov na Hacker News a voliteľný odznak s počtom komentárov. Zadarmo, bez telemetrie a účtov."
     },
-    "captions": [
-        {
-            "heading": "Vyberte výsledok a otvorte diskusiu",
-            "sub": "Presná diskusia na Hacker News k stránke, ktorú čítate, s počtom komentárov a bodov."
-        },
-        {
-            "heading": "Predvolene súkromné",
-            "sub": "Kontroly z panela nástrojov, sledovanie v bočnom paneli a kliknutia na príbehy sú predvolene vypnuté. „Skontrolovať túto kartu“ povolí jedno vyhľadanie v paneli; text článku ani iný obsah sa nečíta."
-        },
-        {
-            "heading": "Pohodlne vo svetlom aj tmavom režime",
-            "sub": "Vyskakovacie okno sa riadi farebnou schémou prehliadača."
-        }
-    ],
     "searchTerms": [
         "hacker news",
         "hn",

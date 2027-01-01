@@ -19,20 +19,6 @@
     "releaseNotes": {
         "v0.1.0": "Első nyilvános kiadás. Keresse meg az olvasott cikk pontos Hacker News-vitáit, majd válasszon találatot az előugró ablakban, hogy megnyissa egy szomszédos lapon, amelyet a Chrome Split View segítségével párosíthat a cikkel, vagy a böngésző oldalsávjában. Tartalmazza a hivatkozások „Megnyitás a Splitben” helyi menüjét, a kiválasztott Hacker News-történetek melletti viták megnyitásának választható módját és a hozzászólásszámot mutató választható jelvényt. Ingyenes, telemetria és fiókok nélkül."
     },
-    "captions": [
-        {
-            "heading": "Válasszon találatot, nyissa meg a vitát",
-            "sub": "Nézze meg az olvasott oldal pontos Hacker News-szálát a hozzászólások és pontok számával."
-        },
-        {
-            "heading": "Alapértelmezés szerint privát",
-            "sub": "Az eszköztári ellenőrzés, az oldalsávos követés és a történetkattintás alapból ki van kapcsolva. „Lap ellenőrzése” egy oldalsávos keresést enged; a cikk szövegét és más oldaltartalmat soha nem olvas."
-        },
-        {
-            "heading": "Világos és sötét módban is kényelmes",
-            "sub": "A felugró ablak követi a böngésző színsémáját."
-        }
-    ],
     "searchTerms": [
         "hacker news",
         "hn",

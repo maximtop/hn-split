@@ -16,7 +16,6 @@ describe('store listing renderer', () => {
         expect(output).toContain('## Detailed description (paste into dashboard)');
         expect(output.split('\n').filter((line) => line.startsWith('- '))).toHaveLength(9);
         expect(output).not.toContain('## Release notes');
-        expect(output).not.toContain('## Screenshot captions');
     });
 
     it('retains version notes for stores that expose them', () => {
@@ -26,7 +25,6 @@ describe('store listing renderer', () => {
 
         expect(output).toContain('## Release notes v0.1.0');
         expect(output).toContain('## Keywords');
-        expect(output).not.toContain('## Screenshot captions');
     });
 
     it('reports an unsupported store/locale combination and exits 0', () => {

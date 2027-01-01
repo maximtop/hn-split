@@ -73,40 +73,6 @@ export const APP_STORE_DESCRIPTION_LIMIT = 4000;
 export const APP_STORE_WHATS_NEW_LIMIT = 4000;
 
 /**
- * Layout budget for one screenshot caption heading. The 1280x800 caption
- * stage wraps headings at 46px; longer strings overflow the panel, so the
- * budget is a rendering constraint rather than a store rule.
- */
-export const CAPTION_HEADING_LIMIT = 80;
-
-/**
- * Layout budget for one screenshot caption subline, mirroring the caption
- * stage constraint above.
- */
-export const CAPTION_SUB_LIMIT = 200;
-
-/**
- * Number of captioned store screenshots the asset generator renders.
- */
-export const SCREENSHOT_CAPTION_COUNT = 3;
-
-/**
- * One screenshot caption pair rendered into store imagery by
- * `pnpm assets:generate`: the large heading and the supporting subline.
- */
-export interface ListingCaption {
-    /**
-     * Large heading rendered beside the UI capture.
-     */
-    heading: string;
-
-    /**
-     * Supporting sentence rendered under the heading.
-     */
-    sub: string;
-}
-
-/**
  * Translatable description of the master listing, kept structured so every
  * locale provably carries the same claims: one intro, the same bullet list,
  * and the unofficial disclaimer. `assembleDescription` renders the store
@@ -159,12 +125,6 @@ export interface ListingContent {
      * version keys as English.
      */
     releaseNotes: Record<string, string>;
-
-    /**
-     * Screenshot caption pairs consumed by the asset generator, one per
-     * store screenshot.
-     */
-    captions: ListingCaption[];
 
     /**
      * Localized Edge search terms (also the vocabulary source for other
@@ -355,7 +315,6 @@ export function collectListingIssues(content: ListingContent, base: ListingConte
     const {
         description,
         releaseNotes,
-        captions,
         searchTerms,
         appStoreKeywords,
     } = content;
@@ -424,29 +383,6 @@ export function collectListingIssues(content: ListingContent, base: ListingConte
                 + `${APP_STORE_WHATS_NEW_LIMIT}`,
             );
         }
-    }
-
-    if (!Array.isArray(captions) || captions.length !== SCREENSHOT_CAPTION_COUNT) {
-        issues.push(`captions must contain exactly ${SCREENSHOT_CAPTION_COUNT} heading/sub pairs`);
-    } else {
-        captions.forEach((caption, index) => {
-            if (!nonEmpty(caption?.heading) || !nonEmpty(caption?.sub)) {
-                issues.push(`captions[${index}] must have non-empty heading and sub`);
-                return;
-            }
-            if (caption.heading.length > CAPTION_HEADING_LIMIT) {
-                issues.push(
-                    `captions[${index}].heading is ${caption.heading.length} characters, over the layout budget of `
-                    + `${CAPTION_HEADING_LIMIT}`,
-                );
-            }
-            if (caption.sub.length > CAPTION_SUB_LIMIT) {
-                issues.push(
-                    `captions[${index}].sub is ${caption.sub.length} characters, over the layout budget of `
-                    + `${CAPTION_SUB_LIMIT}`,
-                );
-            }
-        });
     }
 
     if (!Array.isArray(searchTerms) || searchTerms.length === 0 || !searchTerms.every(nonEmpty)) {

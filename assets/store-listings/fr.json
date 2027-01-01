@@ -19,20 +19,6 @@
     "releaseNotes": {
         "v0.1.0": "Première version publique. Trouvez les discussions Hacker News exactes de l'article que vous lisez, puis sélectionnez un résultat dans la fenêtre contextuelle pour l'ouvrir dans un onglet adjacent que vous pouvez associer avec Chrome Split View ou dans le panneau latéral du navigateur. Comprend l'élément « Ouvrir dans Split » du menu contextuel des liens, un flux facultatif qui ouvre les discussions à côté des histoires Hacker News sur lesquelles vous cliquez, et un badge facultatif avec le nombre de commentaires. Gratuit, sans télémétrie, sans comptes."
     },
-    "captions": [
-        {
-            "heading": "Sélectionnez un résultat, ouvrez la discussion",
-            "sub": "Voyez le fil Hacker News exact de la page que vous lisez, avec le nombre de commentaires et de points."
-        },
-        {
-            "heading": "Privé par défaut",
-            "sub": "Contrôles de barre, suivi latéral et clics d'articles : désactivés par défaut. « Vérifier cet onglet » permet une recherche dans le panneau ; texte d'article et contenus de page ne sont jamais lus."
-        },
-        {
-            "heading": "À l'aise en clair comme en sombre",
-            "sub": "La fenêtre contextuelle suit le thème de couleurs de votre navigateur."
-        }
-    ],
     "searchTerms": [
         "hacker news",
         "hn",

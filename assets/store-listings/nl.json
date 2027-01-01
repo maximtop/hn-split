@@ -19,20 +19,6 @@
     "releaseNotes": {
         "v0.1.0": "Eerste openbare release. Vind de exacte Hacker News-discussies voor het artikel dat u leest en kies vervolgens een resultaat in de pop-up om het te openen in een aangrenzend tabblad dat u met Chrome Split View kunt koppelen, of in het zijpaneel van de browser. Bevat het menu-item “Openen in Split” in het contextmenu van links, een optionele functie die discussies opent naast verhalen op Hacker News waarop u klikt, en een optionele werkbalkbadge met het aantal reacties. Gratis, geen telemetrie, geen accounts."
     },
-    "captions": [
-        {
-            "heading": "Kies een resultaat en open de discussie",
-            "sub": "Bekijk de exacte Hacker News-thread voor de pagina die u leest, met het aantal reacties en punten."
-        },
-        {
-            "heading": "Standaard privé",
-            "sub": "Werkbalkcontroles, zijpaneelvolgen en verhaalklikken staan standaard uit. ‘Dit tabblad controleren’ staat één zoekopdracht in het paneel toe; artikeltekst en andere pagina-inhoud worden nooit gelezen."
-        },
-        {
-            "heading": "Thuis in licht en donker",
-            "sub": "De pop-up volgt het kleurenschema van uw browser."
-        }
-    ],
     "searchTerms": [
         "hacker news",
         "hn",
