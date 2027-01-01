@@ -314,8 +314,8 @@ Screenshot 1 shows a real pair: the public domain article
 and its [Hacker News discussion](https://news.ycombinator.com/item?id=18754634).
 The generator opens the live article, lets the real side panel look the
 discussion up, and fails if the panel does not show that item. It then captures
-both pages in a fresh, signed-out profile. The discussion includes the public
-user names and comments of its authors.
+both pages in a fresh, signed-out profile and blurs the user names. The public
+comments stay readable.
 
 Everything else is drawn with invented content: the browser toolbar, the side
 panel header, the context menu, the badge and the tooltip, the article in

@@ -42,6 +42,9 @@ const FRONT_PAGE_VIEWPORT = { width: 740, height: 520 };
 // Controls fade from their disabled colors once data loads; this jumps to the final ones.
 const SETTLED = { animations: 'disabled' } as const;
 const DISCUSSION_FRAME = `iframe.discussion-frame:not([hidden])[src="${REAL_ARTICLE.discussionUrl}"]`;
+// Hacker News marks user names only by their profile links.
+const USER_NAME = 'a[href^="user?id="]';
+const USER_NAME_BLUR = `${USER_NAME} { filter: blur(6px); }`;
 const SETTINGS_ERROR = '.settings-status';
 
 const LOOKUP_HITS: AlgoliaHitFixture[] = [{ ...STORY, title: ARTICLE.title }, ALTERNATIVE_STORY].map((story) => ({
@@ -175,6 +178,9 @@ async function captureLivePair(
     const discussion = await context.newPage();
     await discussion.setViewportSize(frameSize);
     await discussion.goto(REAL_ARTICLE.discussionUrl, live);
+    // Fails when the site changes these links, so the names of real people never end up readable in the image.
+    await discussion.locator(USER_NAME).first().waitFor();
+    await discussion.addStyleTag({ content: USER_NAME_BLUR });
     return { article: articleCapture, discussion: await discussion.screenshot() };
 }
 
